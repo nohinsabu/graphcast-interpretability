@@ -8,6 +8,9 @@ def load_model(saved, device="cpu"):
     if kind == "kan_sae":
         from graphcast_interpretability.kan_sae import KANSAE
         model = KANSAE(**cfg)
+    elif kind == "relu_sae":
+        from graphcast_interpretability.relu_sae import ReLUSAE
+        model = ReLUSAE(**cfg)
     elif kind == "topk":
         from graphcast_interpretability.model import SAE
         model = SAE(d_in=cfg["d_in"], latent=cfg["latent"], k_active=cfg["k"],
@@ -24,9 +27,14 @@ def load_model(saved, device="cpu"):
 
 def model_type(model):
     from graphcast_interpretability.kan_sae import KANSAE
-    return "kan_sae" if isinstance(model, KANSAE) else "topk"
+    from graphcast_interpretability.relu_sae import ReLUSAE
+    if isinstance(model, KANSAE):
+        return "kan_sae"
+    if isinstance(model, ReLUSAE):
+        return "relu_sae"
+    return "topk"
 
 
 def feature_codes(model, x):
     """KAN encode avoids an unused reconstruction; TopK keeps its original gate."""
-    return model.encode(x) if model_type(model) == "kan_sae" else model(x)[1]
+    return model.encode(x) if model_type(model) in ("kan_sae", "relu_sae") else model(x)[1]
