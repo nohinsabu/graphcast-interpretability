@@ -1,0 +1,24 @@
+{
+  "model": {
+    "d_in": 512,
+    "latent": 4096,
+    "normalize_inputs": true,
+    "normalization_eps": 1e-06
+  },
+  "training": {
+    "latent": 4096,
+    "batch_size": 256,
+    "learning_rate": 0.0001,
+    "seed": 0,
+    "calibration_samples": 50000,
+    "l1_start": 5e-05,
+    "l1_end": 0.0001,
+    "l1_ramp_epochs": 20,
+    "activity_threshold": 1e-06,
+    "trainer_version": 1,
+    "model_source_sha256": "fc7d50433d53af1268d871325231a6795510235cb936ae33fb840e49f06d456d",
+    "trainer_source_sha256": "d3124124760a75b105ab7469fcb1ddab5f68549d063dd761da1c025a8b866acd"
+  },
+  "model_type": "relu_sae",
+  "code_revision": "d5f8c39a549d0e4ebea300fcbb1c778543f627a5"
+}

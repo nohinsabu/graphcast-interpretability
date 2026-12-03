@@ -1,0 +1,17 @@
+{
+  "best_epoch": 3,
+  "model_type": "relu_sae",
+  "validation_dates": [
+    "2017-08-29",
+    "2018-04-29",
+    "2018-12-29"
+  ],
+  "activity_threshold": 1e-06,
+  "validation_error": 0.0003178208533664613,
+  "mean_baseline_error": 0.8721724702765454,
+  "fraction_variance_unexplained": 0.0003644013818341317,
+  "validation_l1": 35.05522670925586,
+  "mean_active_features": 688.5257555783409,
+  "features_used_on_validation": 2182,
+  "validation_clamped_fraction": null
+}
